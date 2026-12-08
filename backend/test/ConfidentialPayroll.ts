@@ -124,6 +124,25 @@ describe("ConfidentialPayroll", function () {
       ).to.be.revertedWithCustomError(payroll, "OwnableUnauthorizedAccount");
     });
 
+    it("seul l'employeur peut modifier un salaire et retirer un employé", async function () {
+      // 1. l'employeur ajoute Alice
+      await addEmployee(signers.alice.address, toUnits(3000));
+
+      // 2. Alice chiffre un nouveau salaire
+      const input = await encrypt(payrollAddress, signers.alice, toUnits(5000));
+
+      // 3. Alice essaie de changer son salaire : refusé
+      await expect(
+        payroll.connect(signers.alice).updateSalary(signers.alice.address, input.handles[0], input.inputProof),
+      ).to.be.revertedWithCustomError(payroll, "OwnableUnauthorizedAccount");
+
+      // 4. Alice essaie de se retirer de la liste : refusé
+      await expect(payroll.connect(signers.alice).removeEmployee(signers.alice.address)).to.be.revertedWithCustomError(
+        payroll,
+        "OwnableUnauthorizedAccount",
+      );
+    });
+
     it("modifie le salaire d'un employé", async function () {
       await addEmployee(signers.alice.address, toUnits(3000));
 
@@ -154,6 +173,21 @@ describe("ConfidentialPayroll", function () {
       expect(await payroll.isEmployee(signers.alice.address)).to.equal(false);
       expect(await payroll.getEmployees()).to.deep.equal([signers.bob.address]);
       await expect(payroll.removeEmployee(signers.alice.address)).to.be.revertedWithCustomError(payroll, "NotEmployee");
+    });
+
+    it("retire un employé qui n'est pas le premier de la liste", async function () {
+      // 1. l'employeur ajoute Alice puis Bob
+      await addEmployee(signers.alice.address, toUnits(3000));
+      await addEmployee(signers.bob.address, toUnits(2000));
+
+      // 2. l'employeur retire Bob (le deuxième de la liste)
+      await expect(payroll.removeEmployee(signers.bob.address))
+        .to.emit(payroll, "EmployeeRemoved")
+        .withArgs(signers.bob.address);
+
+      // 3. il ne reste qu'Alice, et Bob n'est plus employé
+      expect(await payroll.getEmployees()).to.deep.equal([signers.alice.address]);
+      expect(await payroll.isEmployee(signers.bob.address)).to.equal(false);
     });
   });
 
@@ -337,6 +371,25 @@ describe("ConfidentialPayroll", function () {
       expect(await decrypt(ownerBalance, cusdAddress, signers.owner)).to.equal(toUnits(1500));
       const treasury = await cusd.confidentialBalanceOf(payrollAddress);
       expect(await decrypt(treasury, cusdAddress, signers.owner)).to.equal(toUnits(3500));
+    });
+
+    it("seul l'employeur peut gérer la trésorerie et les réglages", async function () {
+      // 1. Alice essaie de voir le solde de la trésorerie : refusé
+      await expect(payroll.connect(signers.alice).shareTreasuryBalance()).to.be.revertedWithCustomError(
+        payroll,
+        "OwnableUnauthorizedAccount",
+      );
+
+      // 2. Alice essaie de vider la trésorerie : refusé (montant chiffré bidon)
+      await expect(
+        payroll.connect(signers.alice).withdrawTreasury(ethers.ZeroHash, "0x"),
+      ).to.be.revertedWithCustomError(payroll, "OwnableUnauthorizedAccount");
+
+      // 3. Alice essaie de changer l'âge max du cours Chainlink : refusé
+      await expect(payroll.connect(signers.alice).setMaxPriceAge(3600)).to.be.revertedWithCustomError(
+        payroll,
+        "OwnableUnauthorizedAccount",
+      );
     });
 
     it("shareTreasuryBalance ne fait rien si la trésorerie n'a jamais été remplie", async function () {
