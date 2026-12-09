@@ -6,7 +6,8 @@ Une DApp de paie on-chain où personne ne peut voir les salaires. L'employeur fi
 
 - DApp en ligne : https://paie-confidentielle.netlify.app
 - Vidéo de démo : [lien à ajouter]
-- Contrats sur Sepolia : - ConfidentialPayroll : [0x8574C6B57bd1A77c90390309759F4CF1481701ee](https://sepolia.etherscan.io/address/0x8574C6B57bd1A77c90390309759F4CF1481701ee)
+- Contrats sur Sepolia :
+  - ConfidentialPayroll : [0x8574C6B57bd1A77c90390309759F4CF1481701ee](https://sepolia.etherscan.io/address/0x8574C6B57bd1A77c90390309759F4CF1481701ee)
   - ConfidentialUSD (cUSD) : [0xd2d6640a334151eeB79dE9263098767430c15a79](https://sepolia.etherscan.io/address/0xd2d6640a334151eeB79dE9263098767430c15a79)
   - MockUSDC : [0x0D4c255d88781B2f9448b5cb4504716b286cA8cc](https://sepolia.etherscan.io/address/0x0D4c255d88781B2f9448b5cb4504716b286cA8cc)
 
