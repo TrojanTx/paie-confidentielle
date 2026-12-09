@@ -4,9 +4,12 @@ Projet final Alyra (Dev Blockchain, promo Marie Curie) · Florent PENA
 
 Une DApp de paie on-chain où personne ne peut voir les salaires. L'employeur fixe les salaires en euros, ils sont chiffrés avec le FHE de Zama, et le contrat paie chaque employé en stablecoin confidentiel (cUSD) après avoir converti les euros en dollars avec l'oracle Chainlink EUR/USD.
 
-- DApp en ligne : [lien à ajouter]
+- DApp en ligne : https://paie-confidentielle.netlify.app
 - Vidéo de démo : [lien à ajouter]
-- Contrats sur Sepolia : voir plus bas, après le déploiement
+- Contrats sur Sepolia : - ConfidentialPayroll : [0x8574C6B57bd1A77c90390309759F4CF1481701ee](https://sepolia.etherscan.io/address/0x8574C6B57bd1A77c90390309759F4CF1481701ee)
+  - ConfidentialUSD (cUSD) : [0xd2d6640a334151eeB79dE9263098767430c15a79](https://sepolia.etherscan.io/address/0xd2d6640a334151eeB79dE9263098767430c15a79)
+  - MockUSDC : [0x0D4c255d88781B2f9448b5cb4504716b286cA8cc]
+(https://sepolia.etherscan.io/address/0x0D4c255d88781B2f9448b5cb4504716b286cA8cc)
 
 ## Le problème
 
@@ -67,14 +70,14 @@ Limites connues (je les assume pour un testnet) :
 
 ## Tests
 
-33 tests sur les contrats, en local avec le mode « mock » de Zama (le chiffrement est simulé, donc pas besoin de Sepolia). Deux tests en plus vérifient le déploiement sur Sepolia.
+36 tests sur les contrats, en local avec le mode « mock » de Zama (le chiffrement est simulé, donc pas besoin de Sepolia). Deux tests en plus vérifient le déploiement sur Sepolia.
 
 | Fichier | % lignes | % branches | % fonctions |
 |---|---|---|---|
-| ConfidentialPayroll.sol | 100 | 90,3 | 100 |
+| ConfidentialPayroll.sol | 100 | 100 | 100 |
 | ConfidentialUSD.sol | 100 | 100 | 100 |
 | MockUSDC.sol | 100 | 100 | 100 |
-| **Total** | **100** | **90,6** | **100** |
+| **Total** | **100** | **100** | **100** |
 
 Ce qui est testé : déploiement et paramètres, ajout, modification et retrait d'employés, droits de lecture (un employé ne peut pas lire le salaire d'un autre), conversion EUR → USD avec le cours, paie de 10 employés, trésorerie insuffisante, oracle invalide ou trop vieux, Chainlink Automation, auditeur, dépôt et retrait de la trésorerie, wrap, transfert et unwrap des cUSD.
 
