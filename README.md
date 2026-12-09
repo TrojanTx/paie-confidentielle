@@ -31,7 +31,7 @@ Avec le FHE (chiffrement totalement homomorphe), le contrat peut faire des calcu
 3. Au moment de la paie, le contrat lit le cours EUR/USD sur Chainlink et calcule `salaire x cours` sur la valeur chiffrée. Il envoie ensuite le résultat en cUSD à chaque employé.
 4. L'employé se connecte, signe un message (sans gas) et déchiffre son salaire et son solde. Il peut retirer ses cUSD en USDC.
 
-La paie peut être lancée à la main par l'employeur, ou automatiquement avec Chainlink Automation quand la date de paie est passée.
+La paie peut être lancée à la main par l'employeur, ou par n'importe qui (un keeper comme Chainlink Automation) avec `performUpkeep`, une fois la date de paie passée.
 
 ## Les contrats
 
@@ -140,11 +140,11 @@ Le front utilise Next.js, RainbowKit, wagmi, viem, Tailwind et le SDK React de Z
 
 Mise en ligne sur Netlify : Base directory `frontend`, puis les mêmes variables `NEXT_PUBLIC_...` que dans `.env.local`. Le fichier `netlify.toml` est déjà prêt. Il faut aussi ajouter le domaine du site dans les « Allowed Domains » du projet Reown.
 
-### 3. Chainlink Automation (optionnel)
+### 3. Paie automatique (checkUpkeep / performUpkeep)
 
-1. Récupérer des LINK de test sur faucets.chain.link.
-2. Sur automation.chain.link (Sepolia), créer un upkeep « Custom logic » avec l'adresse de `ConfidentialPayroll`, une limite de gas de 5 000 000, et le financer en LINK.
-3. Pour la démo, raccourcir la période de paie dans le front (par exemple 5 minutes). Chainlink lance la paie tout seul quand la date est passée.
+Le contrat suit l'interface de Chainlink Automation : `checkUpkeep` dit si la date de paie est passée, et `performUpkeep` lance la paie. `performUpkeep` peut être appelé par n'importe qui (un keeper, un script, ou à la main depuis l'onglet « Write Contract » d'Etherscan), mais seulement après la date de paie.
+
+Chainlink Automation est en cours de dépréciation (testnets depuis juin 2026) au profit de Chainlink Runtime Environment (CRE). Brancher un workflow CRE (déclencheur cron) est une évolution prévue.
 
 ## Organisation
 
