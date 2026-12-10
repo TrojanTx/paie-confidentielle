@@ -8,6 +8,7 @@
     "start": "next start"
   },
   "dependencies": {
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
     "@rainbow-me/rainbowkit": "^2.2.11",
     "@tanstack/react-query": "^5.108.4",
     "@x402/core": "^2.32.0",

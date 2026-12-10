@@ -81,7 +81,7 @@ export function TreasuryCard({ data }: { data: PayrollData }) {
         <div>
           <p className="label">Tes USDC (publics)</p>
           <p className="flex items-center gap-3">
-            <span className="font-semibold tabular-nums">{formatAmount(data.usdcBalance, "USDC")}</span>
+            <span className="font-semibold">{formatAmount(data.usdcBalance, "USDC")}</span>
             <button className="btn-secondary px-3 py-1.5" onClick={mintUsdc} disabled={isPending}>
               + 10 000 USDC de test
             </button>
@@ -100,7 +100,7 @@ export function TreasuryCard({ data }: { data: PayrollData }) {
               Déposer
             </button>
           </div>
-          <p className="mt-1 text-xs text-black/50">3 transactions : autorisation, dépôt, droit de lecture.</p>
+          <p className="mt-1 text-xs text-ink/50">3 transactions : autorisation, dépôt, droit de lecture.</p>
         </div>
         <div>
           <label className="label" htmlFor="withdraw">
@@ -112,7 +112,7 @@ export function TreasuryCard({ data }: { data: PayrollData }) {
               Retirer
             </button>
           </div>
-          <p className="mt-1 text-xs text-black/50">Le montant est chiffré avant d'être envoyé.</p>
+          <p className="mt-1 text-xs text-ink/50">Le montant est chiffré avant d'être envoyé.</p>
         </div>
       </div>
       <TxMessage status={status} />

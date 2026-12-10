@@ -57,7 +57,7 @@ export function PayrollCard({ data }: { data: PayrollData }) {
         Payer les {data.employees.length} employé(s)
       </button>
 
-      <div className="mt-6 grid gap-4 border-t border-black/10 pt-5 sm:grid-cols-2">
+      <div className="mt-6 grid gap-4 border-t border-rule pt-5 sm:grid-cols-2">
         <div>
           <label className="label" htmlFor="period">
             Paie automatique (Chainlink Automation) tous les…
@@ -68,7 +68,7 @@ export function PayrollCard({ data }: { data: PayrollData }) {
               Valider
             </button>
           </div>
-          <p className="mt-1 text-xs text-black/50">Actuellement : {formatDuration(data.payPeriod)}.</p>
+          <p className="mt-1 text-xs text-ink/50">Actuellement : {formatDuration(data.payPeriod)}.</p>
         </div>
         <div>
           <label className="label" htmlFor="auditor">
@@ -80,7 +80,7 @@ export function PayrollCard({ data }: { data: PayrollData }) {
               Valider
             </button>
           </div>
-          <p className="mt-1 text-xs text-black/50">
+          <p className="mt-1 text-xs text-ink/50">
             {data.auditor && data.auditor !== zeroAddress ? (
               <>
                 Actuel : <span className="font-mono">{shortAddress(data.auditor)}</span>{" "}

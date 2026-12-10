@@ -1,44 +1,93 @@
 @import "tailwindcss";
 
+/*
+  Identité : l'enveloppe de paie sécurisée.
+  L'intérieur des enveloppes de paie est imprimé d'un motif de sécurité qui empêche de lire le contenu
+  par transparence. Ici, ce motif représente une valeur chiffrée : on voit qu'il y a un montant,
+  pas lequel. Il disparaît quand un ayant droit déchiffre.
+*/
 @theme {
-  --color-ink: #14213d;
-  --color-paper: #f6f5f1;
-  --color-accent: #1f6f5c;
-  --color-accent-soft: #e3f0eb;
-  --color-lock: #6b4fbb;
-  --color-lock-soft: #efeafb;
+  --color-ink: #16233f; /* encre de chèque, bleu de Prusse */
+  --color-paper: #eef1f5; /* papier de bureau, froid */
+  --color-rule: #d5dbe5;
+  --color-tint: #4e6288; /* lignes du motif de sécurité */
+  --color-tint-soft: #e2e7f0;
+  --color-accent: #1e7a5c; /* payé, réussi */
+  --color-accent-soft: #e1f1ea;
+  --color-lock: #4e6288;
+  --color-lock-soft: #e2e7f0;
+  --font-sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 }
 
 body {
   background: var(--color-paper);
   color: var(--color-ink);
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-tint);
+  outline-offset: 2px;
 }
 
 @layer components {
   .card {
-    @apply rounded-xl border border-black/10 bg-white p-5 shadow-sm;
+    @apply rounded-[10px] border border-rule bg-white p-6;
   }
   .card-title {
-    @apply mb-1 text-lg font-semibold;
+    @apply mb-1 text-[1.2rem] font-bold tracking-[-0.01em];
   }
   .card-hint {
-    @apply mb-4 text-sm text-black/60;
+    @apply mb-5 max-w-[68ch] text-sm leading-relaxed text-ink/65;
   }
   .btn {
-    @apply rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40;
+    @apply rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#24365c] disabled:cursor-not-allowed disabled:opacity-35;
   }
   .btn-secondary {
-    @apply rounded-lg border border-black/15 bg-white px-4 py-2 text-sm font-medium transition hover:bg-black/5 disabled:cursor-not-allowed disabled:opacity-40;
+    @apply rounded-lg border border-rule bg-white px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-tint/50 hover:bg-tint-soft/60 disabled:cursor-not-allowed disabled:opacity-35;
   }
   .btn-danger {
-    @apply rounded-lg border border-red-300 bg-white px-3 py-1.5 text-sm text-red-700 transition hover:bg-red-50 disabled:opacity-40;
+    @apply rounded-lg border border-red-200 bg-white px-3 py-1.5 text-sm font-semibold text-red-700 transition-colors hover:bg-red-50 disabled:opacity-35;
   }
   .input {
-    @apply w-full rounded-lg border border-black/15 bg-white px-3 py-2 text-sm outline-none focus:border-accent;
+    @apply w-full rounded-lg border border-rule bg-white px-3 py-2 text-sm outline-none transition-colors placeholder:text-ink/35 focus:border-tint;
   }
   .label {
-    @apply mb-1 block text-xs font-medium uppercase tracking-wide text-black/50;
+    @apply mb-1.5 block text-[0.8rem] font-medium text-ink/65;
+  }
+
+  /* une valeur chiffrée : le motif de sécurité à la place du montant */
+  .sealed {
+    background-color: var(--color-tint-soft);
+    background-image:
+      repeating-linear-gradient(45deg, rgb(78 98 136 / 0.32) 0 1px, transparent 1px 5px),
+      repeating-linear-gradient(-45deg, rgb(78 98 136 / 0.2) 0 1px, transparent 1px 5px);
+    @apply inline-block rounded-[4px];
+  }
+
+  /* le montant apparaît quand on le déchiffre : seul mouvement de l'interface */
+  .unsealed {
+    animation: unseal 360ms ease-out both;
+  }
+}
+
+@keyframes unseal {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    letter-spacing: 0.08em;
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    letter-spacing: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unsealed {
+    animation: none;
   }
 }

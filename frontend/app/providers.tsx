@@ -1,7 +1,7 @@
 "use client";
 
 import "@rainbow-me/rainbowkit/styles.css";
-import { RainbowKitProvider } from "@rainbow-me/rainbowkit";
+import { RainbowKitProvider, lightTheme } from "@rainbow-me/rainbowkit";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ZamaProvider } from "@zama-fhe/react-sdk";
 import { cleartext, type RelayerConfig } from "@zama-fhe/sdk";
@@ -53,7 +53,10 @@ export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <WagmiProvider config={wagmiConfig}>
       <QueryClientProvider client={queryClient}>
-        <RainbowKitProvider locale="fr-FR">
+        <RainbowKitProvider
+          locale="fr-FR"
+          theme={lightTheme({ accentColor: "#16233f", borderRadius: "medium", fontStack: "system" })}
+        >
           <ZamaBridge>{children}</ZamaBridge>
         </RainbowKitProvider>
       </QueryClientProvider>

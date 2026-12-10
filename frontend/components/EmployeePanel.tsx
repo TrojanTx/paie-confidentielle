@@ -54,22 +54,22 @@ export function EmployeePanel({ data }: { data: PayrollData }) {
       </p>
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-lg bg-paper p-4">
+        <div className="rounded-lg border border-rule bg-paper/60 p-4">
           <p className="label">Mon salaire mensuel</p>
           <EncryptedValue handle={me?.salaryHandle} contractAddress={PAYROLL_ADDRESS} currency="€" />
         </div>
-        <div className="rounded-lg bg-paper p-4">
+        <div className="rounded-lg border border-rule bg-paper/60 p-4">
           <p className="label">Ma dernière paie</p>
           <EncryptedValue handle={me?.lastPaymentHandle} contractAddress={PAYROLL_ADDRESS} currency="cUSD" />
-          <p className="mt-1 text-xs text-black/50">{me?.lastPaidAt ? `le ${formatDate(me.lastPaidAt)}` : "pas encore payé"}</p>
+          <p className="mt-1 text-xs text-ink/50">{me?.lastPaidAt ? `le ${formatDate(me.lastPaidAt)}` : "pas encore payé"}</p>
         </div>
-        <div className="rounded-lg bg-paper p-4">
+        <div className="rounded-lg border border-rule bg-paper/60 p-4">
           <p className="label">Mon solde cUSD</p>
           <EncryptedValue handle={balance.data as string | undefined} contractAddress={CUSD_ADDRESS} currency="cUSD" />
         </div>
       </div>
 
-      <div className="mt-5 border-t border-black/10 pt-5">
+      <div className="mt-5 border-t border-rule pt-5">
         <label className="label" htmlFor="unshield">
           Retirer mes cUSD en USDC
         </label>
@@ -79,7 +79,7 @@ export function EmployeePanel({ data }: { data: PayrollData }) {
             Retirer
           </button>
         </div>
-        <p className="mt-1 text-xs text-black/50">
+        <p className="mt-1 text-xs text-ink/50">
           Attention : une fois retirés, les USDC sont publics. Tes USDC : {formatAmount(data.usdcBalance, "USDC")}.
         </p>
         <TxMessage status={status} />

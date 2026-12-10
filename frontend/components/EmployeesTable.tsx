@@ -70,12 +70,12 @@ export function EmployeesTable({ data, canManage = false, title, hint }: Props) 
       <p className="card-hint">{hint}</p>
 
       {data.employees.length === 0 ? (
-        <p className="text-sm text-black/50">Aucun employé pour l'instant.</p>
+        <p className="text-sm text-ink/50">Aucun employé pour l'instant.</p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-black/10 text-xs uppercase tracking-wide text-black/50">
+              <tr className="border-b border-rule text-[0.8rem] text-ink/60">
                 <th className="py-2 pr-4 font-medium">Employé</th>
                 <th className="py-2 pr-4 font-medium">Salaire mensuel</th>
                 <th className="py-2 pr-4 font-medium">Dernier paiement</th>
@@ -90,7 +90,7 @@ export function EmployeesTable({ data, canManage = false, title, hint }: Props) 
                 // l'employeur et l'auditeur lisent tout, un employé seulement sa ligne
                 const allowed = data.isOwner || data.isAuditor || isMe;
                 return (
-                  <tr key={employee.address} className="border-b border-black/5 align-middle last:border-0">
+                  <tr key={employee.address} className="border-b border-rule/60 align-middle last:border-0">
                     <td className="py-3 pr-4 font-mono text-xs">
                       {link ? (
                         <a href={link} target="_blank" rel="noreferrer" className="hover:underline">
@@ -139,7 +139,7 @@ export function EmployeesTable({ data, canManage = false, title, hint }: Props) 
                         allowed={allowed}
                       />
                     </td>
-                    <td className="py-3 pr-4 text-black/60">{formatDate(employee.lastPaidAt)}</td>
+                    <td className="py-3 pr-4 text-ink/60">{formatDate(employee.lastPaidAt)}</td>
                     {canManage && (
                       <td className="py-3 text-right whitespace-nowrap">
                         <button

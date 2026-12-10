@@ -6,7 +6,7 @@ import dynamic from "next/dynamic";
 // (providers.tsx contient wagmi, RainbowKit et le SDK Zama)
 const App = dynamic(() => import("./providers").then((m) => m.ClientApp), {
   ssr: false,
-  loading: () => <p className="p-8 text-sm text-black/50">Chargement…</p>,
+  loading: () => <p className="p-8 text-sm text-ink/50">Chargement…</p>,
 });
 
 export default function Home() {
