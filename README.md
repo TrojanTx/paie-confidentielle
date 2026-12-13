@@ -5,7 +5,7 @@ Projet final Alyra (Dev Blockchain, promo Marie Curie) · Florent PENA
 Une DApp de paie on-chain où personne ne peut voir les salaires. L'employeur fixe les salaires en euros, ils sont chiffrés avec le FHE de Zama, et le contrat paie chaque employé en stablecoin confidentiel (cUSD) après avoir converti les euros en dollars avec l'oracle Chainlink EUR/USD.
 
 - DApp en ligne : https://paie-confidentielle.netlify.app
-- Vidéo de démo : [lien à ajouter]
+- Vidéo de démo : https://drive.google.com/file/d/1Ly2ohAy8qC8xPsavGS5zPvOmC_Nortu-/view?usp=sharing
 - Contrats sur Sepolia :
   - ConfidentialPayroll : [0x8574C6B57bd1A77c90390309759F4CF1481701ee](https://sepolia.etherscan.io/address/0x8574C6B57bd1A77c90390309759F4CF1481701ee)
   - ConfidentialUSD (cUSD) : [0xd2d6640a334151eeB79dE9263098767430c15a79](https://sepolia.etherscan.io/address/0xd2d6640a334151eeB79dE9263098767430c15a79)
